@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Laboratório de CSS Transition — exemplos comentados</title>
+<style>
+  /* ========== BASE VISUAL (não mexer) ========== */
+  :root{
+    --bg: #0f1320;
+    --panel: #12182a;
+    --ink: #e6e9f5;
+    --muted: #98a2b3;
+    --accent: #6ea8fe;
+    --good: #20c997;
+    --warn: #ffb020;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+    color:var(--ink); background:radial-gradient(1200px 600px at 120% -10%, #1b2142 0, transparent 60%) var(--bg);
+  }
+  header{
+    padding:24px 16px; border-bottom:1px solid #1e2746;
+    background:linear-gradient(180deg, rgba(255,255,255,.03), transparent);
+  }
+  header h1{margin:0 0 8px; font-size:22px}
+  header p{margin:0; color:var(--muted); font-size:14px}
+  main{padding:20px; max-width:1100px; margin:0 auto}
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px;
+  }
+  .card{
+    background:var(--panel); border:1px solid #1d2544; border-radius:14px; padding:14px; min-height:160px;
+    box-shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 8px 20px rgba(0,0,0,.25);
+    display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .card h3{margin:0; font-size:15px}
+  .card p{margin:6px 0 0; color:var(--muted); font-size:12px; line-height:1.35}
+  .demo{
+    margin-top:10px;
+    height:70px; border-radius:10px; border:1px dashed #394165;
+    display:grid; place-items:center; user-select:none; cursor:pointer; overflow:hidden;
+    color:#d9e0ff; font-weight:600; letter-spacing:.2px;
+    background:rgba(255,255,255,.03);
+  }
+  .note{font-size:12px; color:var(--muted); margin:12px 0 6px}
+  code{background:#0c1020; padding:2px 6px; border-radius:6px; border:1px solid #1c2444; font-size:12px}
+  .tag{display:inline-block; padding:2px 6px; border-radius:999px; font-size:11px; border:1px solid #334; color:#aab}
+  .row{display:flex; gap:8px; flex-wrap:wrap}
+  .row .tag{margin-top:8px}
+  .kbd{padding:2px 6px; border:1px solid #334; border-radius:6px; background:#10162b; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace}
+
+  /* ========== EXEMPLOS (todos começam SEM transition; vá descomentando) ========== */
+
+  /* --- A) Conceito básico: UMA propriedade --- */
+  .ex-a.demo{
+    /* 1) DESCOMENTE a linha abaixo para ativar a transição de background-color */
+    /* transition: background-color .6s ease; */
+  }
+  .ex-a.demo:hover{
+    background-color:#2b3a91;
+  }
+
+  /* --- B) Múltiplas propriedades --- */
+  .ex-b.demo{
+    /* 1) DESCOMENTE para transicionar bg, o translate e o scale juntos */
+    /* transition: background-color .5s ease, transform .35s ease-in; */
+  }
+  .ex-b.demo:hover{
+    background-color:#28315f;
+    transform: translateY(-6px) scale(1.04);
+  }
+
+  /* --- C) Timing functions (curvas) --- */
+  .ex-c.demo{
+    /* TESTE trocando a função: linear | ease | ease-in | ease-out | ease-in-out */
+    /* transition: transform .6s cubic-bezier(.68,-0.55,.27,1.55); */ /* "rubber" */
+  }
+  .ex-c.demo:hover{ transform: scale(1.12); }
+
+  /* --- D) Delay (atraso antes de iniciar) --- */
+  .ex-d.demo{
+    /* transition: background-color .5s ease .4s; */ /* 0.4s de atraso */
+  }
+  .ex-d.demo:hover{ background:#21304f; }
+
+  /* --- E) Transform (scale/rotate/translate/skew) --- */
+  .ex-e.demo{
+    /* transition: transform .45s ease; */
+  }
+  .ex-e.demo:hover{
+    transform: translateX(6px) rotate(3deg) skewX(2deg) scale(1.05);
+  }
+
+  /* --- F) Opacity (fade) --- */
+  .ex-f.demo{
+    /* transition: opacity .5s ease; */
+  }
+  .ex-f.demo:hover{ opacity:.35; }
+
+  /* --- G) Box-shadow (elevação) --- */
+  .ex-g.demo{
+    /* transition: box-shadow .4s ease; */
+    box-shadow: 0 0 0 rgba(0,0,0,0);
+  }
+  .ex-g.demo:hover{
+    box-shadow: 0 10px 28px rgba(0,0,0,.45);
+  }
+
+  /* --- H) Border-radius (morfologia) --- */
+  .ex-h.demo{
+    border-radius:12px;
+    /* transition: border-radius .4s ease; */
+  }
+  .ex-h.demo:hover{ border-radius:30px; }
+
+  /* --- I) Border / outline / outline-offset --- */
+  .ex-i.demo{
+    outline:2px solid transparent; outline-offset:0;
+    /* transition: outline-color .3s ease, outline-offset .3s ease; */
+  }
+  .ex-i.demo:hover{
+    outline-color:#6ea8fe; outline-offset:4px;
+  }
+
+  /* --- J) Color e text-shadow (texto) --- */
+  .ex-j.demo{
+    color:#cfd8ff; text-shadow:none;
+    /* transition: color .35s ease, text-shadow .35s ease; */
+  }
+  .ex-j.demo:hover{
+    color:#ffffff;
+    text-shadow:0 1px 0 rgba(255,255,255,.06), 0 8px 18px rgba(110,168,254,.35);
+  }
+
+  /* --- K) Filter (blur/brightness/contrast) --- */
+  .ex-k.demo{
+    /* transition: filter .4s ease; */
+    filter: none;
+  }
+  .ex-k.demo:hover{
+    filter: brightness(1.25) saturate(1.15) drop-shadow(0 10px 20px rgba(0,0,0,.35));
+  }
+
+  /* --- L) Background-position (sprites/gradientes) --- */
+  .ex-l.demo{
+    background:
+      radial-gradient(800px 200px at 0% 120%, rgba(110,168,254,.2), transparent 60%),
+      linear-gradient(90deg, #1b2447, #1a1f38, #1b2447);
+    background-size: 200% 100%;
+    background-position: 0% 0;
+    /* transition: background-position .7s ease; */
+  }
+  .ex-l.demo:hover{
+    background-position: 100% 0;
+  }
+
+  /* --- M) max-height (accordion) --- */
+  .ex-m-wrap{overflow:hidden; border-radius:10px; border:1px dashed #394165}
+  .ex-m.demo{
+    height:auto; /* o "gatilho" fica no hover da wrap abaixo */
+    background:transparent; border:none;
+    place-items:start; padding:0; justify-content:start;
+  }
+  .ex-m-content{
+    max-height: 0; padding:0 12px;
+    /* transition: max-height .5s ease, padding .3s ease; */
+  }
+  .ex-m-wrap:hover .ex-m-content{
+    max-height: 120px; padding:12px;
+  }
+
+  /* --- N) width/height/padding/margin (layout) --- */
+  .ex-n.demo{
+    width:100%; height:70px; padding:0 10px; margin:0;
+    /* transition: height .4s ease, padding .4s ease; */
+  }
+  .ex-n.demo:hover{
+    height:90px; padding:0 22px;
+  }
+
+  /* --- O) left/top (posicionamento) --- */
+  .ex-o-outer{position:relative; height:70px}
+  .ex-o.demo{ position:absolute; inset:0; left:0; top:0;
+    /* transition: left .35s ease, top .35s ease; */
+  }
+  .ex-o.demo:hover{ left:8px; top:-6px; }
+
+  /* --- P) letter-spacing / line-height (tipografia) --- */
+  .ex-p.demo{
+    letter-spacing:.2px; line-height:1.0;
+    /* transition: letter-spacing .4s ease, line-height .4s ease; */
+  }
+  .ex-p.demo:hover{
+    letter-spacing:1.5px; line-height:1.25;
+  }
+
+  /* --- Q) clip-path (formas simples compatíveis) --- */
+  .ex-q.demo{
+    /* CUIDADO: clip-path anima quando mantém o mesmo tipo de forma */
+    clip-path: polygon(8% 8%, 92% 8%, 92% 92%, 8% 92%);
+    /* transition: clip-path .5s ease; */
+  }
+  .ex-q.demo:hover{
+    clip-path: polygon(0 0, 100% 8%, 92% 100%, 8% 92%);
+  }
+
+  /* --- R) all (didático; evite em produção em elementos grandes) --- */
+  .ex-r.demo{
+    /* transition: all .35s ease-in-out; */
+  }
+  .ex-r.demo:hover{
+    background:#28315f; transform:translateY(-6px); color:#fff; border-radius:24px;
+  }
+
+  /* --- S) steps() (transição em degraus) --- */
+  .ex-s.demo{
+    /* transition: transform 600ms steps(5); */
+  }
+  .ex-s.demo:hover{
+    transform: translateX(80px);
+  }
+
+  /* --- T) múltiplos estados (focus/active) pra comparar com hover --- */
+  .ex-t.demo{
+    /* transition: transform .25s ease, background-color .25s ease; */
+  }
+  .ex-t.demo:hover{ background:#1e2746; }
+  .ex-t.demo:active{ transform: scale(.96); background:#172040; }
+  .ex-t.demo:focus-visible{ outline:2px solid var(--accent); outline-offset:4px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>CSS <code>transition</code> — laboratório para aula</h1>
+  <p>Abra este arquivo e <span class="kbd">descomente</span> as linhas indicadas em cada exemplo. Passe o mouse nos cards para ver o efeito.</p>
+  <div class="row">
+    <span class="tag">property</span>
+    <span class="tag">duration</span>
+    <span class="tag">timing-function</span>
+    <span class="tag">delay</span>
+  </div>
+</header>
+
+<main class="grid">
+
+  <section class="card">
+    <h3>A) Uma propriedade</h3>
+    <p>Comece aqui — transição simples de <code>background-color</code>.</p>
+    <div class="demo ex-a">hover</div>
+  </section>
+
+  <section class="card">
+    <h3>B) Múltiplas propriedades</h3>
+    <p>Transicione cor + <code>transform</code> juntas.</p>
+    <div class="demo ex-b">hover</div>
+  </section>
+
+  <section class="card">
+    <h3>C) Timing function</h3>
+    <p>Troque para <code>linear</code>, <code>ease-in</code>, <code>ease-out</code> ou <code>cubic-bezier()</code>.</p>
+    <div class="demo ex-c">hover</div>
+  </section>
+
+  <section class="card">
+    <h3>D) Delay</h3>
+    <p>Adicione atraso antes da transição começar.</p>
+    <div class="demo ex-d">hover</div>
+  </section>
+
+  <section class="card">
+    <h3>E) Transform composto</h3>
+    <p><code>translate</code> + <code>rotate</code> + <code>skew</code> + <code>scale</code>.</p>
+    <div class="demo ex-e">hover</div>
+  </section>
+
+  <section class="card">
+    <h3>F) Opacity</h3>
+    <p>Efeito de fade in/out.</p>
+    <div class="demo ex-f">hover</div>
+  </section>
+
+  <section class="card">
+    <h3>G) Box-shadow</h3>
+    <p>Simulando elevação do card.</p>
+    <div class="demo ex-g">hover</div>
+  </section>
+
+  <section class="card">
+    <h3>H) Border-radius</h3>
+    <p>Mudando a morfologia da caixa.</p>
+    <div class="demo ex-h">hover</div>
+  </section>
+
+  <section class="card">
+    <h3>I) Outline & offset</h3>
+    <p>Sem deslocar layout (diferente de <code>border</code>).</p>
+    <div class="demo ex-i">hover</div>
+  </section>
+
+  <section class="card">
+    <h3>J) Texto: color & text-shadow</h3>
+    <p>Realce de texto com glow.</p>
+    <div class="demo ex-j">hover</div>
+  </section>
+
+  <section class="card">
+    <h3>K) Filter</h3>
+    <p><code>brightness</code>, <code>saturate</code>, <code>drop-shadow</code>.</p>
+    <div class="demo ex-k">hover</div>
+  </section>
+
+  <section class="card">
+    <h3>L) Background-position</h3>
+    <p>Deslizando gradiente/sprite.</p>
+    <div class="demo ex-l">hover</div>
+  </section>
+
+  <section class="card">
+    <h3>M) Accordion (max-height)</h3>
+    <p>Transição de conteúdo expandindo — técnica comum.</p>
+    <div class="ex-m-wrap">
+      <div class="demo ex-m">Passe o mouse</div>
+      <div class="ex-m-content">
+        <p class="note">Conteúdo oculto que expande com <code>max-height</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>N) Layout: height/padding</h3>
+    <p>Suavizando mudanças de tamanho e espaçamento.</p>
+    <div class="demo ex-n">hover</div>
+  </section>
+
+  <section class="card">
+    <h3>O) Posicionamento: left/top</h3>
+    <p>Movendo com <code>position:absolute</code>.</p>
+    <div class="ex-o-outer">
+      <div class="demo ex-o">hover</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>P) Tipografia</h3>
+    <p><code>letter-spacing</code> e <code>line-height</code>.</p>
+    <div class="demo ex-p">Texto fluido</div>
+  </section>
+
+  <section class="card">
+    <h3>Q) clip-path</h3>
+    <p>Animação de forma com o mesmo tipo de polígono.</p>
+    <div class="demo ex-q">hover</div>
+  </section>
+
+  <section class="card">
+    <h3>R) <code>transition: all</code> (didático)</h3>
+    <p>Útil pra aula, mas evite em produção em containers grandes.</p>
+    <div class="demo ex-r">hover</div>
+  </section>
+
+  <section class="card">
+    <h3>S) steps(n)</h3>
+    <p>Transição em “degraus” (efeito pixelado / sprite).</p>
+    <div class="demo ex-s">hover</div>
+  </section>
+
+  <section class="card">
+    <h3>T) Estados múltiplos</h3>
+    <p><code>:hover</code> × <code>:active</code> × <code>:focus-visible</code>.</p>
+    <div class="demo ex-t" tabindex="0">hover / clique / foco</div>
+  </section>
+
+</main>
+
+</body>
+</html>
