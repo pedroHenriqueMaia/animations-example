@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Laboratório de CSS Keyframes — exemplos comentados</title>
+<style>
+  /* ========== BASE VISUAL (não mexer) ========== */
+  :root{
+    --bg: #0f1320;
+    --panel: #12182a;
+    --ink: #e6e9f5;
+    --muted: #98a2b3;
+    --accent: #6ea8fe;
+    --good: #20c997;
+    --warn: #ffb020;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+    color:var(--ink); background:radial-gradient(1200px 600px at 120% -10%, #1b2142 0, transparent 60%) var(--bg);
+  }
+  header{
+    padding:24px 16px; border-bottom:1px solid #1e2746;
+    background:linear-gradient(180deg, rgba(255,255,255,.03), transparent);
+  }
+  header h1{margin:0 0 8px; font-size:22px}
+  header p{margin:0; color:var(--muted); font-size:14px}
+  main{padding:20px; max-width:1100px; margin:0 auto}
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px;
+  }
+  .card{
+    background:var(--panel); border:1px solid #1d2544; border-radius:14px; padding:14px; min-height:160px;
+    box-shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 8px 20px rgba(0,0,0,.25);
+    display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .card h3{margin:0; font-size:15px}
+  .card p{margin:6px 0 0; color:var(--muted); font-size:12px; line-height:1.35}
+  .demo{
+    margin-top:10px;
+    height:70px; border-radius:10px; border:1px dashed #394165;
+    display:grid; place-items:center; user-select:none; cursor:pointer; overflow:hidden;
+    color:#d9e0ff; font-weight:600; letter-spacing:.2px;
+    background:rgba(255,255,255,.03);
+  }
+  .note{font-size:12px; color:var(--muted); margin:12px 0 6px}
+  code{background:#0c1020; padding:2px 6px; border-radius:6px; border:1px solid #1c2444; font-size:12px}
+  .tag{display:inline-block; padding:2px 6px; border-radius:999px; font-size:11px; border:1px solid #334; color:#aab}
+  .row{display:flex; gap:8px; flex-wrap:wrap}
+  .row .tag{margin-top:8px}
+  .kbd{padding:2px 6px; border:1px solid #334; border-radius:6px; background:#10162b; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace}
+
+  /* ========== EXEMPLOS DE ANIMAÇÃO ========== */
+
+  /* =========================================================
+       ENTENDENDO A PROPRIEDADE SHORTHAND DE ANIMAÇÃO
+
+     Sintaxe:
+     animation: NOME DURAÇÃO FUNÇÃO-TEMPORAL REPETIÇÃO DIREÇÃO;
+
+     Exemplo:
+     animation: mover 2s ease-in-out infinite alternate;
+
+     Significados:
+     ---------------------------------------------------------
+     mover            → nome do bloco @keyframes
+     2s               → duração da animação
+     ease-in-out      → função de tempo (timing-function)
+                        • linear → velocidade constante
+                        • ease → começa e termina suave
+                        • ease-in → começa devagar
+                        • ease-out → termina devagar
+                        • ease-in-out → suave nas extremidades
+     infinite         → quantidade de repetições
+                        • número (ex: 3)
+                        • infinite → repete sem parar
+     alternate        → direção da animação
+                        • normal → início → fim
+                        • reverse → fim → início
+                        • alternate → vai e volta
+                        • alternate-reverse → começa invertida e vai e volta
+     ---------------------------------------------------------
+     Outros parâmetros opcionais:
+     delay            → tempo de espera antes de começar (ex: 1s)
+     fill-mode        → comportamento fora do tempo ativo:
+                        • none → volta ao início
+                        • forwards → mantém o último estado
+                        • backwards → aplica o primeiro estado antes de começar
+                        • both → combina forwards e backwards
+     play-state       → controla execução:
+                        • running → tocando
+                        • paused → pausada (controlável via JS)
+  ============================================================ */
+/* =========================================================
+     ENTENDENDO A ESTRUTURA DO @keyframes
+
+   A regra @keyframes define o comportamento da animação
+   ao longo do tempo. Ela cria "quadros-chave" (key frames)
+   que indicam o estado do elemento em cada etapa.
+
+   Sintaxe geral:
+   ---------------------------------------------------------
+   @keyframes nomeDaAnimacao {
+     from { propriedade: valorInicial; }
+     to   { propriedade: valorFinal; }
+   }
+
+   ou, de forma mais detalhada:
+   @keyframes nome {
+     0%   { ...estado inicial... }
+     25%  { ...estado intermediário 1... }
+     50%  { ...estado intermediário 2... }
+     75%  { ...estado intermediário 3... }
+     100% { ...estado final... }
+   }
+
+   Significados:
+   ---------------------------------------------------------
+   • from  → equivalente a 0% (início da animação)
+   • to    → equivalente a 100% (fim da animação)
+   • valores intermediários (%) → criam estágios no meio
+     Ex: 50% representa o ponto médio da animação.
+
+   Dicas:
+   ---------------------------------------------------------
+   - Você pode animar qualquer propriedade “animável”
+     (transform, opacity, background-color, width, etc.)
+   - Combine múltiplos frames para efeitos complexos
+     (ex: bounce, pulsar, girar, etc.)
+   - Quanto mais pontos (%), mais fluida e detalhada
+     será a transição entre os estados.
+   - É possível usar easing diferente em cada trecho,
+     mas geralmente o easing é definido na propriedade
+     `animation` e aplicada a todo o conjunto.
+
+   Exemplo didático:
+   ---------------------------------------------------------
+   @keyframes mover {
+     0%   { transform: translateX(0); }
+     50%  { transform: translateX(50px); background: #31559a; }
+     100% { transform: translateX(100px); background: #1a2649; }
+   }
+========================================================= */
+
+
+  /* --- A) Movimento simples --- */
+  .ex-a.demo {
+    animation: mover 2s ease-in-out infinite alternate;
+  }
+  @keyframes mover {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(80px); }
+  }
+
+  /* --- B) Fade in/out (opacidade) --- */
+  .ex-b.demo {
+    /* animation: fade 2s ease-in-out infinite alternate; */
+  }
+  @keyframes fade {
+    from { opacity: 1; }
+    to   { opacity: 0.3; }
+  }
+
+  /* --- C) Rotação contínua --- */
+  .ex-c.demo {
+    /* animation: girar 3s linear infinite; */
+  }
+  @keyframes girar {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* --- D) Balanço (swing) --- */
+  .ex-d.demo {
+    transform-origin: top center;
+    /* animation: swing 1.2s ease-in-out infinite alternate; */
+  }
+  @keyframes swing {
+    0% { transform: rotate(5deg); }
+    100% { transform: rotate(-5deg); }
+  }
+
+  /* --- E) Pulso (scale) --- */
+  .ex-e.demo {
+    /* animation: pulse 1.2s ease-in-out infinite; */
+  }
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+
+  /* --- F) Cores alternando --- */
+  .ex-f.demo {
+    /* animation: colorir 1.5s ease-in-out infinite alternate; */
+  }
+  @keyframes colorir {
+    0% { background-color:#243b6b; }
+    50% { background-color:#31559a; }
+    100% { background-color:#1a2649; }
+  }
+
+  /* --- G) Bounce (pulo elástico) --- */
+  .ex-g.demo {
+    /* animation: bounce 1s cubic-bezier(.28,.84,.42,1) infinite; */
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-25px); }
+  }
+
+  /* --- H) Slide in (entrada) --- */
+  .ex-h.demo {
+    opacity: 0;
+    /* animation: slideIn 1s ease forwards; */
+  }
+  @keyframes slideIn {
+    0% { opacity: 0; transform: translateX(-60px); }
+    100% { opacity: 1; transform: translateX(0); }
+  }
+
+  /* --- I) Texto piscando --- */
+  .ex-i.demo {
+    /* animation: blink 1s steps(2) infinite; */
+  }
+  @keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+
+  /* --- J) Corrida (translate + scale) --- */
+  .ex-j.demo {
+    /* animation: corrida 2s ease-in-out infinite alternate; */
+  }
+  @keyframes corrida {
+    0% { transform: translateX(0) scale(1); }
+    100% { transform: translateX(80px) scale(1.1); }
+  }
+
+  /* --- K) Keyframes múltiplos (fade + scale) --- */
+  .ex-k.demo {
+    /* animation: aparecer 2s ease-in-out infinite alternate; */
+  }
+  @keyframes aparecer {
+    0% { opacity: 0; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.05); }
+    100% { opacity: 0.8; transform: scale(1); }
+  }
+
+  /* --- L) Delay e repetição --- */
+  .ex-l.demo {
+    /* animation: subir 1s ease-in 1s infinite alternate; */
+  }
+  @keyframes subir {
+    from { transform: translateY(0); }
+    to { transform: translateY(-40px); }
+  }
+
+  /* --- M) steps() (movimento em quadros) --- */
+  .ex-m.demo {
+    /* animation: quadros 1s steps(6) infinite; */
+  }
+  @keyframes quadros {
+    from { background-position: 0; }
+    to { background-position: 100%; }
+  }
+
+  /* --- N) Progresso (largura) --- */
+  .ex-n.demo {
+    background-color: var(--accent);
+    width: 40px;
+    /* animation: progresso 2s ease-in-out infinite alternate; */
+  }
+  @keyframes progresso {
+    from { width: 40px; }
+    to { width: 200px; }
+  }
+
+  /* --- O) Caminho circular --- */
+  .ex-o.demo {
+    /* animation: orbitar 3s linear infinite; */
+  }
+  @keyframes orbitar {
+    from { transform: rotate(0deg) translateX(40px) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(40px) rotate(-360deg); }
+  }
+
+  /* --- P) Texto digitando --- */
+  .ex-p.demo {
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid var(--accent);
+    width: 0;
+    /* animation: typing 3s steps(12) infinite alternate; */
+  }
+  @keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>CSS <code>@keyframes</code> — laboratório para aula</h1>
+  <p>Abra este arquivo e <span class="kbd">descomente</span> as linhas indicadas em cada exemplo. Passe o mouse ou observe as animações contínuas.</p>
+  <div class="row">
+    <span class="tag">name</span>
+    <span class="tag">duration</span>
+    <span class="tag">timing-function</span>
+    <span class="tag">delay</span>
+    <span class="tag">iteration-count</span>
+    <span class="tag">direction</span>
+    <span class="tag">fill-mode</span>
+  </div>
+</header>
+
+<main class="grid">
+  <section class="card"><h3>A) Movimento simples</h3><p>Translada no eixo X.</p><div class="demo ex-a">mover</div></section>
+  <section class="card"><h3>B) Fade</h3><p>Alterna opacidade de 1 para 0.3.</p><div class="demo ex-b">fade</div></section>
+  <section class="card"><h3>C) Rotação contínua</h3><p>Roda 360° infinitamente.</p><div class="demo ex-c">girar</div></section>
+  <section class="card"><h3>D) Balanço</h3><p>Oscila com pivot no topo.</p><div class="demo ex-d">swing</div></section>
+  <section class="card"><h3>E) Pulso</h3><p>Pulsação suave com scale.</p><div class="demo ex-e">pulse</div></section>
+  <section class="card"><h3>F) Cores</h3><p>Intercala cores via background-color.</p><div class="demo ex-f">colorir</div></section>
+  <section class="card"><h3>G) Bounce</h3><p>Pula com easing elástico.</p><div class="demo ex-g">bounce</div></section>
+  <section class="card"><h3>H) Slide in</h3><p>Entrada lateral com fade.</p><div class="demo ex-h">slideIn</div></section>
+  <section class="card"><h3>I) Blink</h3><p>Texto piscando em steps.</p><div class="demo ex-i">blink</div></section>
+  <section class="card"><h3>J) Corrida</h3><p>Movimento + leve aumento de scale.</p><div class="demo ex-j">corrida</div></section>
+  <section class="card"><h3>K) Fade + Scale</h3><p>Combina opacidade e escala.</p><div class="demo ex-k">aparecer</div></section>
+  <section class="card"><h3>L) Delay</h3><p>Inicia após 1s e repete alternado.</p><div class="demo ex-l">subir</div></section>
+  <section class="card"><h3>M) steps()</h3><p>Quadros discretos (sprite).</p><div class="demo ex-m">quadros</div></section>
+  <section class="card"><h3>N) Progresso</h3><p>Barra que aumenta de largura.</p><div class="demo ex-n">progresso</div></section>
+  <section class="card"><h3>O) Órbita</h3><p>Movimento circular com rotate + translate.</p><div class="demo ex-o">orbitar</div></section>
+  <section class="card"><h3>P) Texto digitando</h3><p>Efeito typing com steps.</p><div class="demo ex-p">digitando...</div></section>
+</main>
+
+</body>
+</html>

@@ -53,6 +53,85 @@
 
   /* ========== EXEMPLOS (todos começam SEM transition; vá descomentando) ========== */
 
+  /* =========================================================
+     CSS TRANSITION — ESTRUTURA E OPÇÕES
+
+   A propriedade `transition` permite animar mudanças suaves
+   de valores em propriedades CSS (background, transform, etc.)
+
+   Sintaxe geral:
+   ---------------------------------------------------------
+   transition: propriedade duração função_tempo delay;
+
+   Exemplo:
+   transition: background-color 0.4s ease-in 0.2s;
+
+    COMPONENTES:
+   ---------------------------------------------------------
+   1. propriedade       → Qual propriedade será animada
+                          (ex: background-color, transform, opacity, etc.)
+                          Pode-se usar "all", mas é pouco performático.
+
+   2. duração           → Tempo da animação (ex: 0.4s ou 400ms)
+
+   3. função_tempo      → "Timing function" (forma da curva da transição):
+       • linear         → velocidade constante
+       • ease           → devagar → rápido → devagar (padrão)
+       • ease-in        → acelera do início
+       • ease-out       → desacelera no final
+       • ease-in-out    → acelera e desacelera
+       • cubic-bezier() → curva personalizada
+         (ex: cubic-bezier(.68,-0.55,.27,1.55) → efeito “molinha”)
+
+   4. delay             → Tempo de espera ANTES de começar (opcional)
+
+   🎯 MULTIPLAS TRANSIÇÕES:
+   ---------------------------------------------------------
+   Você pode transicionar várias propriedades ao mesmo tempo, separadas por vírgula:
+   Exemplo:
+   transition: transform 0.3s ease, background-color 0.5s ease-in;
+
+   ✅ DICAS:
+   ---------------------------------------------------------
+   • Transições só ocorrem em mudança de estado (hover, focus, etc.)
+   • Só funcionam com propriedades “animáveis”
+   • Evite `transition: all` em grandes containers por performance
+   • Não se esqueça de declarar o `:hover` ou estado de destino
+
+   🧠 Exemplos práticos em uso no arquivo:
+   ---------------------------------------------------------
+   .ex-a.demo {
+     transition: background-color 0.6s ease;
+   }
+
+   .ex-b.demo {
+     transition: background-color .5s ease, transform .35s ease-in;
+   }
+
+   .ex-d.demo {
+     transition: background-color .5s ease .4s;
+   }
+
+========================================================= */
+    /* =======================================================
+       TRANSFORM — SINTAXE E EXEMPLOS
+       -------------------------------------------------------
+       transform: <função> <valores>
+
+       Funções possíveis (podem ser combinadas):
+       -------------------------------------------------------
+       • translateX(px), translateY(px), translate(x, y)
+       • scale(s), scaleX(s), scaleY(s)
+       • rotate(deg)
+       • skewX(deg), skewY(deg)
+       • matrix(a, b, c, d, e, f) — mais avançado
+
+         DICA: pode combinar várias transformações numa só linha!
+       transform: translateX(10px) scale(1.1) rotate(5deg);
+
+         Lembre-se: transformações são aplicadas no sistema de coordenadas local do elemento.
+    ======================================================= */
+    
   /* --- A) Conceito básico: UMA propriedade --- */
   .ex-a.demo{
     /* 1) DESCOMENTE a linha abaixo para ativar a transição de background-color */
